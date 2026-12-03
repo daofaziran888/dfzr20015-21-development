@@ -45,7 +45,7 @@ export function createEntry(key: string, values: Record<string, string>): Action
     abnormal: false,
   }
   saveRows(key, [...rows, entry])
-  return { ok: true, message: `${meta.entity}已登记` }
+  return { ok: true, message: `${meta.entity}已登记`, id }
 }
 
 export function runAction(key: string, id: number, action: string): ActionResult {

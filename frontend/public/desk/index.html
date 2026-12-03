@@ -1,8 +1,14 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#166554"><title>田间巡检记录助手</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
-</head><body><main><header><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
-<output id="status" aria-live="polite"></output><section>
+</head><body><main><header><a href="/sowing-selection">播种选用评估</a><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察，并可按地块与实际播种茬口筛选批次、关联长势评分。首次打开后，可在离线状态下继续填写和保存。</p></header>
+<output id="status" aria-live="polite"></output>
+<section class="ss-entry" aria-label="播种选用与长势评估入口">
+  <h2>播种茬口选用 · 长势评分</h2>
+  <p>同一地块的首播（如 6 月 1 日）与补种（如 6 月 5 日）按地块编号和实际播种日期筛选；选择本次取用的播种日期形成播种选用记录，样点关联记录后再评分，一条评分只引用一个播种日期。</p>
+  <a class="ss-entry-link" href="/sowing-selection">进入手机筛选与评分 →</a>
+</section>
+<section>
   <h2>现场观察</h2>
   <form id="form">
     <label

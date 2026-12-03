@@ -151,3 +151,26 @@ body main {
   max-width: 620px;
   padding-bottom: max(42px, env(safe-area-inset-bottom));
 }
+.ss-entry {
+  border-color: #166554;
+  background: linear-gradient(180deg, #f3f9f5, #ffffff);
+}
+.ss-entry h2 {
+  color: #163e32;
+}
+.ss-entry-link {
+  display: block;
+  margin-top: 12px;
+  min-height: 48px;
+  line-height: 48px;
+  text-align: center;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 16px;
+}
+.ss-entry-link:active {
+  opacity: 0.88;
+}

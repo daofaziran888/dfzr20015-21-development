@@ -6,6 +6,7 @@ import * as fertilizer from './fertilizer'
 import * as irrigation from './irrigation'
 import * as growth from './growth'
 import * as sowing from './sowing'
+import * as sowing_selection from './sowing_selection'
 import * as soil from './soil'
 import * as harvest from './harvest'
 import * as draft from './draft'
@@ -26,6 +27,7 @@ const DOMAINS = {
   irrigation,
   growth,
   sowing,
+  sowing_selection,
   soil,
   harvest,
   draft,

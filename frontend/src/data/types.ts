@@ -31,6 +31,8 @@ export type PageResult = {
 export type ActionResult = {
   ok: boolean
   message: string
+  /** 新建记录的 id（createEntry 成功时返回）。 */
+  id?: number
 }
 
 export type OverviewResult = {

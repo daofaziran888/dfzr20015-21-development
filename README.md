@@ -49,7 +49,8 @@ npm run build
 | 施肥管理 | `fertilizer` | 施肥记录 | 肥料名称、施肥方式、用量公斤 |
 | 灌溉记录 | `irrigation` | 浇灌记录 | 灌溉方式、水量立方、灌溉日期 |
 | 生长监测 | `growth` | 监测数据 | 株高厘米、叶片数量、果穗状态 |
-| 播种记录 | `sowing` | 播种档案 | 种子品种、播种方式、播种密度 |
+| 播种记录 | `sowing` | 播种档案 | 种子品种、播种方式、播种密度、地块编号、播种量、茬口类型、播种日期 |
+| 播种选用 | `sowing_selection` | 播种选用记录 | 选用编号、地块编号、批次类型（首播/补种）、播种日期、播种记录编号、播种量、样点编号、办理编号、评估人 |
 | 土壤检测 | `soil` | 检测报告 | 取样地点、pH值、有机质 |
 | 收割测产 | `harvest` | 测产记录 | 地块编号、理论亩产、实际亩产 |
 | 离线草稿 | `draft` | 草稿箱 | 草稿类型、创建时间、最后编辑 |
@@ -74,3 +75,16 @@ npm run build
 ## 工作台使用
 
 移动入口 /desk/index.html。使用 HTTPS 或 localhost 首次在线打开。草稿存于 localStorage，确认的日志存于 IndexedDB。支持定位、离线重开及 JSON 导出，数据按设备及站点保留。
+
+## 播种茬口选用与长势评分（/sowing-selection）
+
+手机端「播种选用评估」页（侧边导航「播种选用评估」，或 /desk/index.html 顶部入口）覆盖同一地块首播/补种的分批次评估场景：
+
+- **批次筛选**：播种批次由「地块编号 + 实际播种日期（茬口）」唯一确定；筛选条件同时区分地块编号、地块名称、播种日期与首播/补种。名称相同的田块（示例中 PLOT-A01 与 PLOT-A03 都叫「东畈稻田」）按编号隔离，不能串批。
+- **播种选用记录**：评估人显式选用本次取用的播种日期后写入 `sowing_selection`；选用记录快照保存播种日期与播种档案编号，后续新增补种批次不影响已确认评估的可追溯性。播种量为空一律显示「待查」，实测株高/叶片不会自动选定批次。
+- **评分关联**：生长监测必须关联播种选用记录才能评分；一条评分（一条 `growth` 记录）只引用一个播种日期，评分依据保存在样点的 `评分依据` JSON 中（规则 `growth-vigor-v1`，复用 `evaluateGrowthVigor`）。
+- **一次办理多点**：同一次手机办理（`assessment_session`）可包含东点（2026-06-01 首播）与西点（2026-06-05 补种），各点按自己批次对应的生育阶段标准独立评分；`confirmSession` 逐点写入生长监测，严禁跨批次合并株高。
+- **补证与暂缓交办**：可从本机 `sowing` 播种记录补传播种凭证并写入样点流转；样点可暂缓并指定承接评估人，生成「暂缓交办」办理记录。回看表与追溯弹窗可查评分依据、引用日期、生长记录与交办办理。
+
+核心纯逻辑在 `frontend/src/domain/sowing_selection.ts`（kebab 路径 `@/domain/sowing-selection` 与 `@/domain/sowing` 均转出常用入口），编排与持久化在 `frontend/src/api/selection-service.ts`，页面为 `frontend/src/views/SowingSelectionView.vue`。场景测试见 `src/__tests__/sowing-selection.test.ts`、`sowing-selection-service.test.ts`、`sowing-selection-view.test.ts`（共 39 个用例）。
+

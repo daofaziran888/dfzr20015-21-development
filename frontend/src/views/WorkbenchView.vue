@@ -47,7 +47,7 @@
       </thead>
       <tbody>
         <tr v-for="row in rows" :key="String(row.id)" :data-testid="`row-${row.id}`" :data-status="String(row.status)">
-          <td v-for="column in meta.fields" :key="column">{{ row[column] ?? '—' }}</td>
+          <td v-for="column in meta.fields" :key="column">{{ formatCell(row[column]) }}</td>
           <td>{{ row.status }}</td>
           <td class="row-actions">
             <button
@@ -133,6 +133,23 @@ const statusSummary = computed(() =>
 function resetFilters() {
   filters.value = {}
   void reload()
+}
+
+/** 表格单元格展示：JSON 数组（如依据资料）展开为顿号列表，空值显示 —。 */
+function formatCell(value: unknown): string {
+  if (value === null || value === undefined || value === '') return '—'
+  if (typeof value === 'string' && value.trim().startsWith('[')) {
+    try {
+      const parsed: unknown = JSON.parse(value)
+      if (Array.isArray(parsed)) {
+        const text = parsed.map((item) => String(item ?? '').trim()).filter(Boolean).join('、')
+        return text || '—'
+      }
+    } catch {
+      // 非合法 JSON 时按原文展示
+    }
+  }
+  return String(value)
 }
 
 async function exportRows() {
